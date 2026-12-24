@@ -3,8 +3,8 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <application
         android:allowBackup="false"
-        android:icon="@drawable/ic_launcher"
-        android:roundIcon="@drawable/ic_launcher"
+        android:icon="@drawable/platform_icon"
+        android:roundIcon="@drawable/platform_icon"
         android:label="منصة اختبارات تانية بكالوريا"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
