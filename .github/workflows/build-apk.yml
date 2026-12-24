@@ -22,14 +22,16 @@ jobs:
 
       - name: Extract original platform HTML (if uploaded as ZIP)
         run: |
-          if [ -f platform-html-upload.zip ]; then
+          if [ -f platform-html-upload-new.zip ]; then
+            unzip -oq platform-html-upload-new.zip -d .
+          elif [ -f platform-html-upload.zip ]; then
             unzip -oq platform-html-upload.zip -d .
           fi
 
       - name: Verify platform HTML exists
         run: |
           test -s app/src/main/assets/index.html || {
-            echo "::error::Upload platform-html-upload.zip to the repository root, then retry."
+            echo "::error::The ZIP was found but app/src/main/assets/index.html is missing. Check the ZIP folder structure."
             exit 1
           }
 
