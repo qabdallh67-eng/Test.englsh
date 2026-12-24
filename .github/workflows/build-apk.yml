@@ -20,18 +20,24 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Extract original platform HTML (if uploaded as ZIP)
+      - name: Extract the confirmed latest platform package
         run: |
-          if [ -f platform-html-upload-new.zip ]; then
+          if [ -f platform-html-upload-final.zip ]; then
+            unzip -oq platform-html-upload-final.zip -d .
+          elif [ ! -s app/src/main/assets/index.html ] && [ -f platform-html-upload-new-1.zip ]; then
+            unzip -oq platform-html-upload-new-1.zip -d .
+          elif [ ! -s app/src/main/assets/index.html ] && [ -f platform-html-upload-new.zip ]; then
             unzip -oq platform-html-upload-new.zip -d .
-          elif [ -f platform-html-upload.zip ]; then
-            unzip -oq platform-html-upload.zip -d .
           fi
 
-      - name: Verify platform HTML exists
+      - name: Verify exact platform and original icon
         run: |
           test -s app/src/main/assets/index.html || {
-            echo "::error::The ZIP was found but app/src/main/assets/index.html is missing. Check the ZIP folder structure."
+            echo "::error::The confirmed platform HTML is missing."
+            exit 1
+          }
+          test -s app/src/main/res/drawable-nodpi/platform_icon.jpg || {
+            echo "::error::The original platform icon is missing from the final package."
             exit 1
           }
 
